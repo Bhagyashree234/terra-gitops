@@ -2,8 +2,7 @@
 name: 'Terraform'
 
 on:
-  push:
-    branches: ["main"]
+ workflow_dispatch:
 
 
 env:
@@ -46,10 +45,10 @@ jobs:
       - name: Terraform Plan
         run: terraform plan
 
-      # # Apply infrastructure changes
-      # - name: Terraform Apply
-      #   run: terraform apply -auto-approve
+      # Apply infrastructure changes
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
 
-      # Destroy infrastructure changes
-      - name: Terraform Destroy
-        run: terraform destroy -auto-approve
+      # # Destroy infrastructure changes
+      # - name: Terraform Destroy
+      #   run: terraform destroy -auto-approve
